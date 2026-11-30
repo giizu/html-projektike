@@ -1,0 +1,153 @@
+
+   h1 {
+     color: rgb(234, 161, 240);
+   }
+body {
+  background-color: rgb(255, 255, 255);
+}
+
+
+.button {
+  background-color: rgb(244, 163, 240);
+  border: 3px rgb(250, 100, 250) dotted;
+  border-radius: 8px;/* teeb nurgad ümaraks*/
+  color: rgb(0, 0, 0);
+  padding: 10px;
+  text-align: right;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/*ei ole kasutuses praegu
+.box {
+  display: flex;
+  column-gap: 20px;
+  border: 2px solid rgb(226, 151, 236);
+  background-color:rgb(226, 151, 236) ;
+  padding-inline-start: 0;
+}
+
+.box > * {
+  padding: 5px;
+  border-radius: 1px;
+  background-color: rgb(226, 151, 236);
+  font-size: large;
+  font-family: fantasy;
+}
+
+.box a:link, .box a:visited {
+  color: rgb(246, 247, 248);
+}
+
+
+.box li{
+  list-style-type:none;
+}
+*/
+a:link{
+  text-decoration: underline;
+
+}
+a:visited{
+  color: rgb(18, 214, 148);
+
+}
+a:hover{
+
+}
+a:focus{
+
+}
+a:active{
+
+}
+
+.kaardid {
+  max-width: 90%;
+  margin: 1em auto;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px,1fr));
+  gap: 20px;
+}
+.kaart {
+  border: 5px solid #A69F6B;
+  border-radius: 2px;
+background-color: #FBF5C7;
+  display: grid;
+  grid-template-rows: max-content 200px 1fr;
+}
+
+.kaart img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+.kaart h2 {
+  margin: 0;
+  padding: 0.5rem;
+  text-align: center; 
+  color: black; 
+}
+
+.kaart p{
+  font-family:'Arial Narrow';
+  padding-inline-start: 10px;
+  color: black;
+}
+
+.kaart{
+  transition: transform 0.7s, box-shadow 0.7s;
+}
+
+ a:hover .kaart{
+  transform: scale(1.1);
+}
+a:focus-visible .kaart{
+  transform: scale(1.1);
+}
+a:link, a:visited{
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+}
+
+.site-banner {
+  background-color: #73E0F5;
+  color: #070000;
+  padding: 1em 1.5em;
+  border-radius: 4px;
+}
+
+.site-banner h1 {
+  color: #fcf3f3;
+  margin: 0 0 0.5em;
+  font-size: 1.5em;
+}
+
+.site-banner nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1em;
+}
+
+.site-banner nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.site-banner nav a:hover {
+  text-decoration: underline;
+}
+
+.jalus p{
+  display: flex;
+  padding: 5px;
+  background-color: #FBF5C7;
+  color: #070000; 
+}
