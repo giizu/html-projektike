@@ -6,6 +6,10 @@ body {
   background-color: rgb(255, 255, 255);
 }
 
+h2{
+  color: #A69F6B;
+}
+
 
 .button {
   background-color: rgb(244, 163, 240);
@@ -46,23 +50,7 @@ body {
   list-style-type:none;
 }
 */
-a:link{
-  text-decoration: underline;
 
-}
-a:visited{
-  color: rgb(18, 214, 148);
-
-}
-a:hover{
-
-}
-a:focus{
-
-}
-a:active{
-
-}
 
 .kaardid {
   max-width: 90%;
@@ -103,15 +91,21 @@ background-color: #FBF5C7;
   transition: transform 0.7s, box-shadow 0.7s;
 }
 
- a:hover .kaart{
+
+a:link .kaart{
+  color: rgb(14, 1, 1);
+  text-decoration: none;
+}
+a:visited .kaart{
+  color: rgb(14, 1, 1);
+  text-decoration: none;
+}
+
+a:hover .kaart{
   transform: scale(1.1);
 }
 a:focus-visible .kaart{
   transform: scale(1.1);
-}
-a:link, a:visited{
-  color: rgb(0, 0, 0);
-  text-decoration: none;
 }
 
 .site-banner {
@@ -150,4 +144,14 @@ a:link, a:visited{
   padding: 5px;
   background-color: #FBF5C7;
   color: #070000; 
+}
+
+a:any-link{
+  text-decoration: none;
+}
+a:hover{
+  text-decoration: underline;
+}
+a:focus{
+  text-decoration: underline;
 }
