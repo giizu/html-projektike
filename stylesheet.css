@@ -66,6 +66,7 @@ h2{
 background-color: #FBF5C7;
   display: grid;
   grid-template-rows: max-content 200px 1fr;
+transition: 0.5s;
 }
 
 .kaart img {
@@ -87,25 +88,32 @@ background-color: #FBF5C7;
   color: black;
 }
 
-.kaart{
-  transition: transform 0.7s, box-shadow 0.7s;
-}
 
+.kaardi-link:hover .kaart { 
+  transform: scale(1.1);
+ }
 
-a:link .kaart{
+.kaardi-link:link{
   color: rgb(14, 1, 1);
   text-decoration: none;
 }
-a:visited .kaart{
+.kaardi-link:visited{
   color: rgb(14, 1, 1);
   text-decoration: none;
 }
 
-a:hover .kaart{
-  transform: scale(1.1);
+.kaardi-link:hover{
+  text-decoration: none;
+
 }
-a:focus-visible .kaart{
-  transform: scale(1.1);
+.kaardi-link:focus-visible{
+  text-decoration: none;
+  transition: 0.5s;
+}
+
+header{
+  position:sticky;
+  top: 0;
 }
 
 .site-banner {
@@ -148,10 +156,42 @@ a:focus-visible .kaart{
 
 a:any-link{
   text-decoration: none;
+  font-weight: bold;
+  color: rgb(247, 8, 223);
 }
 a:hover{
   text-decoration: underline;
 }
 a:focus{
   text-decoration: underline;
+}
+
+.sisu{
+  background-color: rgba(240, 255, 255, 0.219);
+  padding-inline: 1rem;
+}
+
+table {
+  border-collapse: collapse; /* ühendab lahtrite ääred üheks jooneks */
+  width: 100%;
+}
+th, td {
+  padding: 0.5rem; 
+  text-align: left;
+  border: 1px solid plum;
+}
+ 
+caption{
+  color: #A69F6B;
+  font-size: 1.5rem;
+  font-weight: bolder;
+  padding: 0.5rem;
+}
+
+.logo:any-link{
+  text-decoration: none;
+}
+
+.button:any-link{
+  text-decoration: none;
 }
