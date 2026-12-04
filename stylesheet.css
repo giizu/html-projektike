@@ -1,19 +1,19 @@
 
    h1 {
-     color: rgb(234, 161, 240);
+     color: #BA3F72;
    }
 body {
-  background-color: rgb(255, 255, 255);
+  background-color: #FFFCF5;
 }
 
 h2{
-  color: #A69F6B;
+  color: #344D40;
 }
 
 
 .button {
-  background-color: rgb(244, 163, 240);
-  border: 3px rgb(250, 100, 250) dotted;
+  background-color: #852650;
+  border: 3px #344D40;
   border-radius: 8px;/* teeb nurgad ümaraks*/
   color: rgb(0, 0, 0);
   padding: 10px;
@@ -22,6 +22,25 @@ h2{
   display: inline-block;
   font-size: 16px;
   cursor: pointer;
+}
+
+
+.button:link{
+  color: #FFFCF5;
+  text-decoration: none;
+}
+.button:visited{
+  color: #FFFCF5;
+  text-decoration: none;
+}
+
+.button:hover{
+  text-decoration: none;
+
+}
+.button:focus-visible{
+  text-decoration: none;
+  transition: 0.5s;
 }
 
 /*ei ole kasutuses praegu
@@ -61,9 +80,9 @@ h2{
   gap: 20px;
 }
 .kaart {
-  border: 5px solid #A69F6B;
-  border-radius: 2px;
-background-color: #FBF5C7;
+  border: 2px solid #BA3F72;
+  border-radius: 1px;
+background-color:#F9E59B;
   display: grid;
   grid-template-rows: max-content 200px 1fr;
 transition: 0.5s;
@@ -79,13 +98,13 @@ transition: 0.5s;
   margin: 0;
   padding: 0.5rem;
   text-align: center; 
-  color: black; 
+  color: #344D40; 
 }
 
 .kaart p{
   font-family:'Arial Narrow';
   padding-inline-start: 10px;
-  color: black;
+  color: #344D40;
 }
 
 
@@ -117,14 +136,14 @@ header{
 }
 
 .site-banner {
-  background-color: #73E0F5;
-  color: #070000;
+  background-color: #F9E59B;
+  color: #344D40;
   padding: 1em 1.5em;
   border-radius: 4px;
 }
 
 .site-banner h1 {
-  color: #fcf3f3;
+  color: #344D40;
   margin: 0 0 0.5em;
   font-size: 1.5em;
 }
@@ -138,7 +157,7 @@ header{
 }
 
 .site-banner nav a {
-  color: #fff;
+  color: #344D40;
   text-decoration: none;
   font-weight: 500;
 }
@@ -150,8 +169,8 @@ header{
 .jalus p{
   display: flex;
   padding: 5px;
-  background-color: #FBF5C7;
-  color: #070000; 
+  background-color: #F9E59B;
+  color: #344D40; 
 }
 
 a:any-link{
@@ -182,7 +201,7 @@ th, td {
 }
  
 caption{
-  color: #A69F6B;
+  color: #344D40;
   font-size: 1.5rem;
   font-weight: bolder;
   padding: 0.5rem;
@@ -192,6 +211,3 @@ caption{
   text-decoration: none;
 }
 
-.button:any-link{
-  text-decoration: none;
-}
