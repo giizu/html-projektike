@@ -1,15 +1,68 @@
 
-   h1 {
-     color: #BA3F72;
-   }
+/* ---------- Fondid ----------
+   Iga paksus on eraldi fail, seega iga paksus saab oma @font-face'i.
+   Nimi (font-family) on kõigil sama – brauser valib ise õige faili.
+   Siin on AINULT fondi nimi, varufondid lähevad allpool font-family reeglitesse. */
+
+@font-face {
+  font-family: 'Lora';
+  src: url('fondid/lora-v37-latin_latin-ext-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lora';
+  src: url('fondid/lora-v37-latin_latin-ext-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('fondid/nunito-v32-latin_latin-ext-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('fondid/nunito-v32-latin_latin-ext-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('fondid/nunito-v32-latin_latin-ext-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Põhistiilid ---------- */
+
 body {
+  /* body font päritakse kõikjale: tekst, menüü, tabelid, nupud */
+  font-family: 'Nunito', Arial, sans-serif;
   background-color: #FFFCF5;
 }
 
-h2{
-  color: #344D40;
+h1 {
+  color: #BA3F72;
+  font-family: 'Lora', Georgia, serif;
+  font-weight: 400;
 }
 
+h2 {
+  color: #344D40;
+  font-family: 'Lora', Georgia, serif;
+  font-weight: 500;
+}
 
 .button {
   background-color: #852650;
@@ -77,15 +130,25 @@ h2{
 
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px,1fr));
-  gap: 20px;
+  /* iga kaart võtab 3 rida: pealkiri, pilt, tekst */
+  grid-auto-rows: auto 200px auto;
+  column-gap: 20px;
+  row-gap: 0; /* vahe kaartide vahel tuleb .kaart margin-bottom'ist */
 }
+
 .kaart {
+  position: relative; /* lingi nähtamatu kiht piirdub selle kaardiga */
+  margin-bottom: 20px;
   border: 2px solid #BA3F72;
   border-radius: 1px;
-background-color:#F9E59B;
+  background-color: #F9E59B;
+  /* subgrid: kaart laenab read lehe gridilt, nii et sama rea
+     kaartide pealkirjad, pildid ja tekstid joonduvad */
   display: grid;
-  grid-template-rows: max-content 200px 1fr;
-transition: 0.5s;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  transition: transform 0.3s;
 }
 
 .kaart img {
@@ -97,42 +160,53 @@ transition: 0.5s;
 .kaart h2 {
   margin: 0;
   padding: 0.5rem;
-  text-align: center; 
-  color: #344D40; 
-}
-
-.kaart p{
-  font-family:'Arial Narrow';
-  padding-inline-start: 10px;
+  text-align: center;
   color: #344D40;
+  text-wrap: balance; /* jagab sõnad ridade vahel ühtlaselt */
+  align-self: center;
 }
 
-
-.kaardi-link:hover .kaart { 
-  transform: scale(1.1);
- }
-
-.kaardi-link:link{
-  color: rgb(14, 1, 1);
-  text-decoration: none;
-}
-.kaardi-link:visited{
-  color: rgb(14, 1, 1);
-  text-decoration: none;
+.kaart p {
+  margin: 0;
+  padding: 0.75rem 10px;
+  color: #344D40;
+  /* max 3 rida, ülejääk lõpeb "…" */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
 }
 
-.kaardi-link:hover{
+/* link on pealkirjas, aga ::after kiht katab kogu kaardi,
+   nii et klikitav on terve kast */
+.kaart h2 a:any-link {
+  color: inherit;
+  font-weight: inherit;
   text-decoration: none;
-
 }
-.kaardi-link:focus-visible{
-  text-decoration: none;
-  transition: 0.5s;
+
+.kaart h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.kaart:hover,
+.kaart:focus-within {
+  transform: scale(1.05);
+}
+
+/* klaviatuuriga liikudes on näha, milline kaart on valitud */
+.kaart:has(a:focus-visible) {
+  outline: 3px solid #344D40;
+  outline-offset: 3px;
 }
 
 header{
   position:sticky;
   top: 0;
+  z-index: 10; /* päis jääb kerimisel kaartide peale, mitte alla */
 }
 
 .site-banner {
@@ -140,6 +214,12 @@ header{
   color: #344D40;
   padding: 1em 1.5em;
   border-radius: 4px;
+  /* logo vasakule, menüü samale reale paremale */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; /* kitsal ekraanil läheb menüü logo alla */
+  gap: 0.5em 1em;
 }
 
 .site-banner h1 {
