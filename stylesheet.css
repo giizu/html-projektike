@@ -46,6 +46,11 @@
 
 /* ---------- Põhistiilid ---------- */
 
+:root{--taustavarv:#F9E59B;
+--nupuvarv:#852650;
+--nupuboarder:#344D40;
+--navivarv:#344D40;}
+
 body {
   /* body font päritakse kõikjale: tekst, menüü, tabelid, nupud */
   font-family: 'Nunito', Arial, sans-serif;
@@ -65,8 +70,8 @@ h2 {
 }
 
 .button {
-  background-color: #852650;
-  border: 3px #344D40;
+  background-color: var(--nupuvarv);
+  border: 3px var(--nupuboarder);
   border-radius: 8px;/* teeb nurgad ümaraks*/
   color: rgb(0, 0, 0);
   padding: 10px;
@@ -210,7 +215,7 @@ header{
 }
 
 .site-banner {
-  background-color: #F9E59B;
+  background-color: var(--taustavarv);
   color: #344D40;
   padding: 1em 1.5em;
   border-radius: 4px;
@@ -237,7 +242,7 @@ header{
 }
 
 .site-banner nav a {
-  color: #344D40;
+  color: var(--navivarv);
   text-decoration: none;
   font-weight: 500;
 }
@@ -291,3 +296,12 @@ caption{
   text-decoration: none;
 }
 
+iframe {
+  width: 100%;
+  max-width: 40rem ;
+  display: block;
+  margin: auto;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  position: relative;
+}
