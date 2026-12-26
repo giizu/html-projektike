@@ -152,6 +152,8 @@ h2 {
   display: grid;
   grid-row: span 3;
   grid-template-rows: subgrid;
+  /* veerg ei veni sisu järgi laiemaks kui kaart ise */
+  grid-template-columns: minmax(0, 1fr);
   row-gap: 0;
   transition: transform 0.3s;
 }
@@ -168,6 +170,7 @@ h2 {
   text-align: center;
   color: #344D40;
   text-wrap: balance; /* jagab sõnad ridade vahel ühtlaselt */
+  overflow-wrap: anywhere; /* väga pikk sõna murtakse, et ei läheks üle ääre */
   align-self: center;
 }
 
